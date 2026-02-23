@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vancouver — Un día perfecto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1a3a2a;
+      --ocean: #0d2b3e;
+      --mist: #c8d8d0;
+      --sand: #e8dcc8;
+      --gold: #c8a44a;
+      --coral: #c86048;
+      --white: #f5f0e8;
+      --ink: #1a1a18;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--ocean);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem 3rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(10,60,80,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, rgba(26,58,42,0.5) 0%, transparent 60%);
+    }
+
+    .hero-mountains {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      opacity: 0.18;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 400' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='0,400 200,80 380,220 550,30 730,180 900,10 1100,160 1280,60 1400,140 1400,400' fill='%23c8d8d0'/%3E%3C/svg%3E") no-repeat bottom/cover;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,212,208,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,212,208,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-tag {
+      position: relative;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--mist);
+    }
+
+    .hero-sub {
+      position: relative;
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: rgba(200,216,208,0.75);
+      font-weight: 300;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(200,216,208,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, rgba(200,216,208,0.4));
+    }
+
+    /* ── ROUTE STRIP ── */
+    .route-strip {
+      background: var(--forest);
+      padding: 1.2rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .route-strip::-webkit-scrollbar { display: none; }
+
+    .route-dot {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .route-dot a {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      padding: 0.3rem 0.8rem;
+    }
+    .route-dot a:hover { opacity: 1; color: var(--gold); }
+
+    .route-dot .sep {
+      color: var(--gold);
+      opacity: 0.4;
+      font-size: 0.8rem;
+    }
+
+    /* ── STOPS ── */
+    .stops {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+
+    .stop {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0 2.5rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid rgba(26,26,24,0.08);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .stop.visible { opacity: 1; transform: translateY(0); }
+
+    .stop:last-child { border-bottom: none; }
+
+    .stop-time {
+      text-align: right;
+      padding-top: 0.3rem;
+    }
+
+    .stop-time .hour {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .stop-time .period {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,24,0.35);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .stop-line {
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), rgba(200,164,74,0.1));
+      position: absolute;
+      left: 89px;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .stops-wrapper { position: relative; }
+
+    .stop-body { }
+
+    .stop-number {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--coral);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .stop-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+
+    .stop-meta {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .stop-meta span {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26,26,24,0.45);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .stop-meta span::before {
+      content: attr(data-icon);
+      font-size: 0.9rem;
+    }
+
+    .stop-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(26,26,24,0.75);
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+      max-width: 560px;
+    }
+
+    .stop-tips {
+      background: rgba(200,212,208,0.2);
+      border-left: 2px solid var(--mist);
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.4rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stop-tips p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(26,26,24,0.65);
+    }
+
+    .stop-tips strong {
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .stop-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .link-btn.primary {
+      background: var(--forest);
+      color: var(--mist);
+    }
+    .link-btn.primary:hover { background: var(--ocean); }
+
+    .link-btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(26,26,24,0.2);
+    }
+    .link-btn.secondary:hover { border-color: var(--forest); color: var(--forest); }
+
+    .link-btn.maps {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .link-btn.maps:hover { background: #b8943a; }
+
+    /* ── WARNING BANNER (Capilano) ── */
+    .warning-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(200,96,72,0.1);
+      border: 1px solid rgba(200,96,72,0.25);
+      border-radius: 3px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.82rem;
+      color: var(--coral);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer .city {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(245,240,232,0.06);
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag  { animation: fadeDown 0.8s ease 0.2s both; }
+    .hero h1   { animation: fadeDown 0.8s ease 0.4s both; }
+    .hero-sub  { animation: fadeDown 0.8s ease 0.6s both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.5rem; }
+      .stops { padding: 3rem 1.2rem 4rem; }
+      .stop { grid-template-columns: 70px 1fr; gap: 0 1.5rem; }
+      .stop-line { left: 69px; }
+      .route-strip { padding: 1rem 1.5rem; }
+      .stop-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-mountains"></div>
+  <p class="hero-tag">British Columbia · Ruta de un día</p>
+  <h1>Un día<br/><em>perfecto</em><br/>en Vancouver</h1>
+  <p class="hero-sub">Desde Yaletown hasta North Vancouver, pasando por los barrios más auténticos de la ciudad. 6 paradas, un día entero.</p>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ROUTE STRIP -->
+<nav class="route-strip">
+  <div class="route-dot"><a href="#granville">Granville Island</a><span class="sep">→</span></div>
+  <div class="route-dot"><a href="#chinatown">Chinatown</a><span class="sep">→</span></div>
+  <div class="route-dot"><a href="#gastown">Gastown</a><span class="sep">→</span></div>
+  <div class="route-dot"><a href="#canada-place">Canada Place</a><span class="sep">→</span></div>
+  <div class="route-dot"><a href="#stanley">Stanley Park</a><span class="sep">→</span></div>
+  <div class="route-dot"><a href="#capilano">Capilano</a></div>
+</nav>
+
+<!-- STOPS -->
+<div class="stops-wrapper">
+  <div class="stops">
+
+    <!-- 1. Granville Island -->
+    <article class="stop" id="granville">
+      <div class="stop-time">
+        <span class="hour">10</span>
+        <span class="period">AM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 01</p>
+        <h2 class="stop-title">Granville Island</h2>
+        <div class="stop-meta">
+          <span data-icon="🚶">10 min a pie desde Yaletown</span>
+          <span data-icon="⏱">90 min</span>
+          <span data-icon="🍞">Mercado + tiendas artesanales</span>
+        </div>
+        <p class="stop-desc">
+          Una antigua zona industrial transformada en el corazón creativo de Vancouver. El <strong>Public Market</strong> es el centro neurálgico: puestos de quesos locales, mariscos del Pacífico, panadería artesanal y productos de temporada. Alrededor, galerías, estudios de artistas y pequeñas tiendas de artesanía llenan el ambiente de vida.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> Desde Yaletown puedes coger el <strong>Aquabus</strong> — un pequeño ferri que cruza el False Creek por 4 CAD. Es la forma más divertida de llegar y ya te da vistas del skyline desde el agua.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=3953828824812203705" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://granvilleisland.com" target="_blank">🌐 Web oficial</a>
+          <a class="link-btn secondary" href="https://theaquabus.com" target="_blank">⛵ Aquabus</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Chinatown -->
+    <article class="stop" id="chinatown">
+      <div class="stop-time">
+        <span class="hour">12</span>
+        <span class="period">PM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 02</p>
+        <h2 class="stop-title">Chinatown</h2>
+        <div class="stop-meta">
+          <span data-icon="🚕">10 min en Uber desde Granville</span>
+          <span data-icon="⏱">45 min</span>
+          <span data-icon="🏮">Historia + jardín clásico</span>
+        </div>
+        <p class="stop-desc">
+          El segundo Chinatown más grande de Norteamérica, con más de 150 años de historia. Entre sus calles conviven herbolarios centenarios, restaurantes dim sum y murales callejeros. La joya es el <strong>Dr. Sun Yat-Sen Classical Chinese Garden</strong>, el único jardín chino auténtico de estilo Ming construido fuera de China.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> El jardín tiene entradas con horario — vale la pena reservar online para asegurar plaza. La visita guiada incluida en el precio explica la simbología de cada elemento: piedras, bambú, agua.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=5536006693308837050" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://vancouverchinesegarden.com" target="_blank">🌐 Dr. Sun Yat-Sen Garden</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Gastown -->
+    <article class="stop" id="gastown">
+      <div class="stop-time">
+        <span class="hour">1</span>
+        <span class="period">PM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 03</p>
+        <h2 class="stop-title">Gastown</h2>
+        <div class="stop-meta">
+          <span data-icon="🚶">5 min a pie desde Chinatown</span>
+          <span data-icon="⏱">75 min</span>
+          <span data-icon="🍽">Comida + paseo histórico</span>
+        </div>
+        <p class="stop-desc">
+          El barrio original de Vancouver, fundado en 1867. Sus calles adoquinadas, farolas de época y edificios de ladrillo rojo albergan hoy algunos de los mejores restaurantes de la ciudad. El <strong>Reloj de Vapor</strong> de Water Street es el símbolo del barrio — suena con un silbato de vapor cada 15 minutos y lanza una pequeña nube blanca.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> Para comer, <strong>Tacofino</strong> (comida mexicana de autor) o <strong>Guilt &amp; Co.</strong> (música en directo) son dos opciones muy locales. El tramo entre Water St y Blood Alley es el más pintoresco.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=15131714649486492769" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://www.gastown.org" target="_blank">🌐 Gastown.org</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Canada Place -->
+    <article class="stop" id="canada-place">
+      <div class="stop-time">
+        <span class="hour">2:30</span>
+        <span class="period">PM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 04</p>
+        <h2 class="stop-title">Canada Place</h2>
+        <div class="stop-meta">
+          <span data-icon="🚶">5 min a pie desde Gastown</span>
+          <span data-icon="⏱">45 min</span>
+          <span data-icon="🏔">Puerto + vistas a las montañas</span>
+        </div>
+        <p class="stop-desc">
+          El símbolo de Vancouver: el edificio de velas blancas que domina el puerto. Desde su paseo exterior tienes la mejor panorámica de los cruceros, los hidroaviones despegando sobre el agua y las montañas de la Costa Norte cubiertas de nieve. Aquí empieza también el <strong>Canada Walk of Fame</strong>.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> Si tienes tiempo y energía, el simulador <strong>FlyOver Canada</strong> dentro del edificio es espectacular — una experiencia inmersiva de vuelo por paisajes canadienses. Unos 25 CAD por persona, vale mucho la pena si hay niños.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=13188087686118269193" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://www.canadaplace.ca" target="_blank">🌐 Canada Place</a>
+          <a class="link-btn secondary" href="https://www.flyovercanada.com" target="_blank">✈️ FlyOver Canada</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Stanley Park -->
+    <article class="stop" id="stanley">
+      <div class="stop-time">
+        <span class="hour">3:30</span>
+        <span class="period">PM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 05</p>
+        <h2 class="stop-title">Stanley Park</h2>
+        <div class="stop-meta">
+          <span data-icon="🚕">10 min en Uber desde Canada Place</span>
+          <span data-icon="⏱">90 min</span>
+          <span data-icon="🌲">Naturaleza + vistas al mar</span>
+        </div>
+        <p class="stop-desc">
+          Uno de los parques urbanos más grandes de Norteamérica: 400 hectáreas de bosque templado en pleno corazón de la ciudad. El <strong>Seawall</strong> es el paseo marítimo que lo rodea completamente — puedes hacerlo a pie, en bici o en patines. Los <strong>tótems</strong> de Brockton Point son otra parada obligada, y <strong>Prospect Point</strong> ofrece la mejor vista del Lions Gate Bridge.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> Puedes alquilar bicis en la entrada del parque por unos 15 CAD/hora. Hacer el Seawall en bici lleva unos 45–60 minutos y es una de las experiencias más emblemáticas de Vancouver. El alquiler incluye casco.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=3912048755306258966" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://vancouver.ca/parks-recreation-culture/stanley-park.aspx" target="_blank">🌐 Web del parque</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Capilano -->
+    <article class="stop" id="capilano">
+      <div class="stop-time">
+        <span class="hour">5:30</span>
+        <span class="period">PM</span>
+      </div>
+      <div class="stop-body">
+        <p class="stop-number">Parada 06</p>
+        <h2 class="stop-title">Capilano Suspension Bridge</h2>
+        <div class="stop-meta">
+          <span data-icon="🚕">20 min en taxi desde Stanley Park</span>
+          <span data-icon="⏱">60 min</span>
+          <span data-icon="🌉">Puente colgante + bosque</span>
+        </div>
+        <div class="warning-banner">
+          ⚠️ Cierra a las 18:00 — llega antes de las 17:30 para aprovechar la visita
+        </div>
+        <p class="stop-desc">
+          El broche perfecto del día: un puente colgante de 137 metros sobre el Cañón Capilano, a 70 metros de altura entre árboles centenarios. Además del puente, el parque incluye el <strong>Cliffwalk</strong> (pasarelas sobre el cañón), el <strong>Treetops Adventure</strong> (puentes entre las copas de los árboles) y una zona histórica con exposiciones sobre la cultura de los pueblos originarios.
+        </p>
+        <div class="stop-tips">
+          <p><strong>💡 Consejo:</strong> Hay un <strong>shuttle gratuito</strong> desde el centro (sale del Hotel Fairmont Waterfront en Burrard St). Si vienes desde Stanley Park, el taxi o Uber es más directo. Compra las entradas online para evitar colas: unos 65 CAD adulto.</p>
+        </div>
+        <div class="stop-links">
+          <a class="link-btn maps" href="https://maps.google.com/?cid=17532711177779613534" target="_blank">📍 Ver en Maps</a>
+          <a class="link-btn primary" href="https://www.capbridge.com" target="_blank">🌐 Web oficial</a>
+          <a class="link-btn secondary" href="https://www.capbridge.com/plan-your-visit/shuttle-service/" target="_blank">🚌 Shuttle gratuito</a>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /stops -->
+</div><!-- /stops-wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <p class="city">Vancouver</p>
+  <p>Ruta generada con ❤️ · British Columbia, Canadá</p>
+</footer>
+
+<script>
+  // Intersection Observer para animar las paradas al hacer scroll
+  const stops = document.querySelectorAll('.stop');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  stops.forEach(stop => observer.observe(stop));
+</script>
+</body>
+</html>
